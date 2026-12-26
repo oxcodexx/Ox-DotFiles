@@ -1,0 +1,154 @@
+
+{
+    "Context Manager": {
+        "prefix": "ctxmgr",
+        "body": [
+            "from contextlib import contextmanager",
+            "",
+            "@contextmanager",
+            "def ${1:resource}():",
+            "    ${2:setup}",
+            "    try:",
+            "        yield ${3:value}",
+            "    finally:",
+            "        ${4:cleanup}"
+        ],
+        "description": "Custom context manager"
+    },
+
+    "Decorator with Arguments": {
+        "prefix": "decoargs",
+        "body": [
+            "from functools import wraps",
+            "",
+            "def ${1:decorator}(*args, **kwargs):",
+            "    def wrapper(func):",
+            "        @wraps(func)",
+            "        def inner(*f_args, **f_kwargs):",
+            "            ${2:result = func(*f_args, **f_kwargs)}",
+            "            return ${3:result}",
+            "        return inner",
+            "    return wrapper"
+        ],
+        "description": "Decorator factory"
+    },
+
+    "Generator Pipeline": {
+        "prefix": "genpipe",
+        "body": [
+            "def ${1:process}(items):",
+            "    for item in items:",
+            "        ${2:yield item}",
+            "        "
+        ],
+        "description": "Generator-based processing"
+    },
+
+    "Custom Exception": {
+        "prefix": "custexc",
+        "body": [
+            "class ${1:CustomError}(Exception):",
+            "    def __init__(self, message):",
+            "        super().__init__(message)"
+        ],
+        "description": "Custom exception type"
+    },
+
+    "Retry Logic": {
+        "prefix": "retry",
+        "body": [
+            "import time",
+            "",
+            "def ${1:operation}():",
+            "    attempts = ${2:3}",
+            "    for attempt in range(attempts):",
+            "        try:",
+            "            return ${3:task}",
+            "        except Exception:",
+            "            if attempt == attempts - 1:",
+            "                raise",
+            "            time.sleep(${4:1})"
+        ],
+        "description": "Retry operation with delay"
+    },
+
+    "Recursive Function": {
+        "prefix": "recur",
+        "body": [
+            "def ${1:solve}(n):",
+            "    if ${2:base_condition}:",
+            "        return ${3:base_result}",
+            "    return ${4:solve}(n - 1)"
+        ],
+        "description": "Recursive function structure"
+    },
+
+    "Thread Pool": {
+        "prefix": "threadpool",
+        "body": [
+            "from concurrent.futures import ThreadPoolExecutor",
+            "",
+            "with ThreadPoolExecutor(max_workers=${1:5}) as executor:",
+            "    results = executor.map(${2:function}, ${3:items})"
+        ],
+        "description": "Concurrent task execution"
+    },
+
+    "Async Gather": {
+        "prefix": "asyncgather",
+        "body": [
+            "import asyncio",
+            "",
+            "async def main():",
+            "    results = await asyncio.gather(",
+            "        ${1:task_one()},",
+            "        ${2:task_two()}",
+            "    )",
+            "    return results",
+            "",
+            "asyncio.run(main())"
+        ],
+        "description": "Run async tasks concurrently"
+    },
+
+    "Dataclass": {
+        "prefix": "dataclass",
+        "body": [
+            "from dataclasses import dataclass",
+            "",
+            "@dataclass",
+            "class ${1:Config}:",
+            "    ${2:name}: ${3:str}"
+        ],
+        "description": "Dataclass structure"
+    },
+
+    "Pathlib File Traversal": {
+        "prefix": "pathwalk",
+        "body": [
+            "from pathlib import Path",
+            "",
+            "root = Path(${1:\".\"})",
+            "",
+            "for path in root.rglob(${2:\"*.py\"}):",
+            "    if path.is_file():",
+            "        print(path)"
+        ],
+        "description": "Recursive file discovery"
+    },
+
+    "Logging Setup": {
+        "prefix": "logsetup",
+        "body": [
+            "import logging",
+            "",
+            "logging.basicConfig(",
+            "    level=logging.${1:INFO},",
+            "    format=\"%(asctime)s - %(levelname)s - %(message)s\"",
+            ")",
+            "",
+            "logger = logging.getLogger(__name__)"
+        ],
+        "description": "Logging configuration"
+    }
+}
