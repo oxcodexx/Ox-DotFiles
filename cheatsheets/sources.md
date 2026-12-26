@@ -8,8 +8,8 @@ A collection of useful programming references, language cheatsheets, command ref
 |---|---|
 | Python | [Python Cheatsheet](https://quickref.me/python) |
 | JavaScript | [JavaScript Cheatsheet](https://quickref.me/javascript) |
-| C | [C Cheatsheet](https://devhints.io/c) |
-| C++ | [C++ Cheatsheet](https://devhints.io/cpp) |
+| C | [C Cheatsheet](https://cheatsheets.zip/c) |
+| C++ | [C++ Cheatsheet](https://www.geeksforgeeks.org/cpp/cpp-cheatsheet/) |
 | HTML | [HTML Cheatsheet](https://htmlcheatsheet.com/) |
 | CSS | [CSS Cheatsheet](https://devhints.io/css) |
 
