@@ -1,0 +1,258 @@
+
+{
+    "Strict Mode": {
+        "prefix": "strictmode",
+        "body": [
+            "set -Eeuo pipefail",
+            "IFS=$'\\n\\t'"
+        ],
+        "description": "Enable strict Bash error handling"
+    },
+
+    "Error Trap": {
+        "prefix": "errtrap",
+        "body": [
+            "trap 'echo \"Error on line $LINENO\" >&2' ERR"
+        ],
+        "description": "Handle command errors"
+    },
+
+    "Cleanup Trap": {
+        "prefix": "cleanup",
+        "body": [
+            "cleanup() {",
+            "    ${1:rm -f \"$temp_file\"}",
+            "}",
+            "",
+            "trap cleanup EXIT"
+        ],
+        "description": "Run cleanup when script exits"
+    },
+
+    "Signal Handler": {
+        "prefix": "signal",
+        "body": [
+            "handle_signal() {",
+            "    echo \"Received signal: $1\"",
+            "    exit 1",
+            "}",
+            "",
+            "trap 'handle_signal INT' INT",
+            "trap 'handle_signal TERM' TERM"
+        ],
+        "description": "Handle termination signals"
+    },
+
+    "Argument Parser": {
+        "prefix": "argparse",
+        "body": [
+            "while (($#)); do",
+            "    case \"$1\" in",
+            "        -h|--help)",
+            "            echo \"Usage: $0 [options]\"",
+            "            exit 0",
+            "            ;;",
+            "        -v|--version)",
+            "            echo \"Version: 1.0.0\"",
+            "            exit 0",
+            "            ;;",
+            "        --)",
+            "            shift",
+            "            break",
+            "            ;;",
+            "        *)",
+            "            echo \"Unknown option: $1\" >&2",
+            "            exit 1",
+            "            ;;",
+            "    esac",
+            "    shift",
+            "done"
+        ],
+        "description": "Parse command-line arguments"
+    },
+
+    "Associative Array": {
+        "prefix": "assoc",
+        "body": [
+            "declare -A ${1:config}=(",
+            "    [name]=\"${2:OmneX}\"",
+            "    [version]=\"${3:1.0}\"",
+            ")",
+            "",
+            "echo \"${${1:config}[name]}\""
+        ],
+        "description": "Create an associative array"
+    },
+
+    "Indexed Array": {
+        "prefix": "indexed",
+        "body": [
+            "declare -a ${1:items}=(",
+            "    \"${2:first}\"",
+            "    \"${3:second}\"",
+            ")",
+            "",
+            "for item in \"${${1:items}[@]}\"; do",
+            "    echo \"$item\"",
+            "done"
+        ],
+        "description": "Create and iterate an indexed array"
+    },
+
+    "Process Substitution": {
+        "prefix": "processsub",
+        "body": [
+            "while IFS= read -r line; do",
+            "    $0",
+            "done < <(${1:command})"
+        ],
+        "description": "Read command output without a pipeline subshell"
+    },
+
+    "File Descriptor": {
+        "prefix": "fd",
+        "body": [
+            "exec {fd}< \"${1:file.txt}\"",
+            "",
+            "while IFS= read -r -u \"$fd\" line; do",
+            "    $0",
+            "done",
+            "",
+            "exec {fd}<&-"
+        ],
+        "description": "Read a file using a dedicated descriptor"
+    },
+
+    "Temporary Directory": {
+        "prefix": "tempdir",
+        "body": [
+            "tmpdir=$(mktemp -d)",
+            "trap 'rm -rf -- \"$tmpdir\"' EXIT",
+            "",
+            "$0"
+        ],
+        "description": "Create and automatically clean a temporary directory"
+    },
+
+    "Background Process": {
+        "prefix": "background",
+        "body": [
+            "${1:command} &",
+            "pid=$!",
+            "",
+            "wait \"$pid\""
+        ],
+        "description": "Run and wait for a background process"
+    },
+
+    "Parallel Jobs": {
+        "prefix": "parallel",
+        "body": [
+            "pids=()",
+            "",
+            "for item in \"${1:items[@]}\"; do",
+            "    ${2:process_item} \"$item\" &",
+            "    pids+=(\"$!\")",
+            "done",
+            "",
+            "for pid in \"${pids[@]}\"; do",
+            "    wait \"$pid\" || exit 1",
+            "done"
+        ],
+        "description": "Launch and wait for multiple background jobs"
+    },
+
+    "Read Configuration": {
+        "prefix": "readconfig",
+        "body": [
+            "while IFS='=' read -r key value; do",
+            "    [[ -z \"$key\" || \"$key\" == \\#* ]] && continue",
+            "    printf '%s: %s\\n' \"$key\" \"$value\"",
+            "done < \"${1:config.conf}\""
+        ],
+        "description": "Read simple key-value configuration"
+    },
+
+    "Get Script Directory": {
+        "prefix": "scriptdir",
+        "body": [
+            "SCRIPT_DIR=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)\""
+        ],
+        "description": "Resolve the current script directory"
+    },
+
+    "Command Existence Check": {
+        "prefix": "hascmd",
+        "body": [
+            "if command -v \"${1:command}\" >/dev/null 2>&1; then",
+            "    echo \"Command available\"",
+            "else",
+            "    echo \"Command not found\" >&2",
+            "    exit 1",
+            "fi"
+        ],
+        "description": "Check whether a command exists"
+    },
+
+    "Regex Validation": {
+        "prefix": "regex",
+        "body": [
+            "if [[ \"${1:value}\" =~ ${2:^[a-zA-Z0-9_]+$} ]]; then",
+            "    echo \"Valid\"",
+            "else",
+            "    echo \"Invalid\"",
+            "fi"
+        ],
+        "description": "Validate input using a regular expression"
+    },
+
+    "Heredoc": {
+        "prefix": "heredoc",
+        "body": [
+            "cat <<'EOF'",
+            "${1:content}",
+            "EOF"
+        ],
+        "description": "Create multiline literal text"
+    },
+
+    "Named Function": {
+        "prefix": "bashfn",
+        "body": [
+            "${1:function_name}() {",
+            "    local ${2:result}",
+            "    $0",
+            "}"
+        ],
+        "description": "Function with local variables"
+    },
+
+    "Case Statement": {
+        "prefix": "case",
+        "body": [
+            "case \"${1:value}\" in",
+            "    ${2:start})",
+            "        $0",
+            "        ;;",
+            "    ${3:stop})",
+            "        ;;",
+            "    *)",
+            "        echo \"Invalid option\" >&2",
+            "        return 1",
+            "        ;;",
+            "esac"
+        ],
+        "description": "Multi-branch case statement"
+    },
+
+    "Text Processing Pipeline": {
+        "prefix": "textpipe",
+        "body": [
+            "${1:command} |",
+            "    ${2:grep 'pattern'} |",
+            "    ${3:sort} |",
+            "    ${4:uniq}"
+        ],
+        "description": "Build a text-processing pipeline"
+    }
+}
