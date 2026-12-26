@@ -1,0 +1,90 @@
+
+{
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "workbench.editor.empty.hint": "hidden",
+    "explorer.confirmDelete": false,
+
+    "python.createEnvironment.trigger": "off",
+    "python.terminal.activateEnvironment": false,
+
+    "workbench.editorAssociations": {
+        "*.lnk": "default",
+        "*.dll": "default",
+        "*.apk": "default"
+    },
+
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.largeFileOptimizations": false,
+
+    "terminal.integrated.initialHint": false,
+    "window.menuBarVisibility": "compact",
+
+    "workbench.activityBar.location": "top",
+    "workbench.sideBar.location": "right",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+
+    "workbench.colorTheme": "Gruvbox Dark Medium",
+    "workbench.iconTheme": "material-icon-theme",
+
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace",
+    "editor.fontSize": 15,
+    "editor.fontLigatures": true,
+    "editor.fontWeight": "400",
+    "editor.lineHeight": 1.6,
+
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', monospace",
+    "terminal.integrated.fontSize": 14,
+
+    "vscode-pets.theme": "autumn",
+
+    "chat.viewSessions.orientation": "stacked",
+    "chat.viewSessions.enabled": false,
+
+    "background.enabled": true,
+
+    "background.editor": {
+        "useFront": false,
+        "images": [
+            "https://i.pinimg.com/1200x/4f/cc/df/4fccdf1d2cbf8426495e28d9bdb66755.jpg"
+        ],
+        "style": {
+            "background-size": "cover",
+            "background-position": "center",
+            "opacity": 0.2
+        }
+    },
+
+    "background.sidebar": {
+        "opacity": 0.2,
+        "size": "cover",
+        "position": "center"
+    },
+
+    "vscord.app.name": "Visual Studio Code",
+    "vscord.enable": true,
+
+    "vscord.status.showElapsedTime": true,
+    "vscord.status.resetElapsedTimePerFile": false,
+    "vscord.status.problems.enabled": false,
+
+    "vscord.status.details.enabled": true,
+    "vscord.status.details.text.editing": "Editing {file_name}{file_extension}",
+    "vscord.status.details.text.viewing": "Editing {file_name}{file_extension}",
+
+    "vscord.status.state.enabled": false,
+
+    "vscord.status.image.large.editing.key": "https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/{app_id}.png",
+    "vscord.status.image.large.editing.text": "{app_name}",
+
+    "vscord.status.image.large.viewing.key": "https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/{app_id}.png",
+    "vscord.status.image.large.viewing.text": "{app_name}",
+
+    "vscord.status.image.small.editing.key": "https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/{lang}.png",
+    "vscord.status.image.small.editing.text": "{LANG}",
+
+    "vscord.status.image.small.viewing.key": "https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/{lang}.png",
+    "vscord.status.image.small.viewing.text": "{LANG}",
+
+    "workbench.startupEditor": "none"
+}
