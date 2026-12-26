@@ -1,0 +1,227 @@
+
+{
+    "Async Function": {
+        "prefix": "asyncfn",
+        "body": [
+            "async function ${1:functionName}(${2:args}) {",
+            "    $0",
+            "}"
+        ],
+        "description": "Async function"
+    },
+
+    "Promise Wrapper": {
+        "prefix": "promise",
+        "body": [
+            "return new Promise((resolve, reject) => {",
+            "    ${1:// operation}",
+            "    if (${2:error}) {",
+            "        reject(${2:error});",
+            "    } else {",
+            "        resolve(${3:result});",
+            "    }",
+            "});"
+        ],
+        "description": "Create a Promise"
+    },
+
+    "Promise All": {
+        "prefix": "promiseall",
+        "body": [
+            "const results = await Promise.all([",
+            "    ${1:taskOne()},",
+            "    ${2:taskTwo()}",
+            "]);"
+        ],
+        "description": "Run promises concurrently"
+    },
+
+    "Promise All Settled": {
+        "prefix": "allsettled",
+        "body": [
+            "const results = await Promise.allSettled([",
+            "    ${1:taskOne()},",
+            "    ${2:taskTwo()}",
+            "]);"
+        ],
+        "description": "Wait for all promises to settle"
+    },
+
+    "Error Handling": {
+        "prefix": "tryasync",
+        "body": [
+            "try {",
+            "    ${1:const result = await task();}",
+            "    $0",
+            "} catch (error) {",
+            "    console.error(error);",
+            "}"
+        ],
+        "description": "Async error handling"
+    },
+
+    "Debounce": {
+        "prefix": "debounce",
+        "body": [
+            "function debounce(func, delay) {",
+            "    let timer;",
+            "",
+            "    return function (...args) {",
+            "        clearTimeout(timer);",
+            "        timer = setTimeout(() => {",
+            "            func.apply(this, args);",
+            "        }, delay);",
+            "    };",
+            "}"
+        ],
+        "description": "Debounce function calls"
+    },
+
+    "Throttle": {
+        "prefix": "throttle",
+        "body": [
+            "function throttle(func, delay) {",
+            "    let lastCall = 0;",
+            "",
+            "    return function (...args) {",
+            "        const now = Date.now();",
+            "        if (now - lastCall >= delay) {",
+            "            lastCall = now;",
+            "            return func.apply(this, args);",
+            "        }",
+            "    };",
+            "}"
+        ],
+        "description": "Throttle function calls"
+    },
+
+    "Memoization": {
+        "prefix": "memoize",
+        "body": [
+            "function memoize(func) {",
+            "    const cache = new Map();",
+            "",
+            "    return function (...args) {",
+            "        const key = JSON.stringify(args);",
+            "        if (cache.has(key)) {",
+            "            return cache.get(key);",
+            "        }",
+            "        const result = func.apply(this, args);",
+            "        cache.set(key, result);",
+            "        return result;",
+            "    };",
+            "}"
+        ],
+        "description": "Cache function results"
+    },
+
+    "Deep Clone": {
+        "prefix": "deepclone",
+        "body": [
+            "const clone = structuredClone(${1:object});"
+        ],
+        "description": "Deep clone supported values"
+    },
+
+    "Custom Event": {
+        "prefix": "custevent",
+        "body": [
+            "const event = new CustomEvent(\"${1:eventName}\", {",
+            "    detail: ${2:data}",
+            "});",
+            "",
+            "document.dispatchEvent(event);"
+        ],
+        "description": "Create and dispatch a custom event"
+    },
+
+    "Event Delegation": {
+        "prefix": "eventdelegate",
+        "body": [
+            "${1:container}.addEventListener(\"click\", (event) => {",
+            "    const target = event.target.closest(\"${2:button}\");",
+            "    if (!target) return;",
+            "",
+            "    $0",
+            "});"
+        ],
+        "description": "Handle events through a parent element"
+    },
+
+    "Fetch API": {
+        "prefix": "fetchapi",
+        "body": [
+            "async function ${1:fetchData}(url) {",
+            "    const response = await fetch(url);",
+            "",
+            "    if (!response.ok) {",
+            "        throw new Error(`HTTP error: ${response.status}`);",
+            "    }",
+            "",
+            "    return response.json();",
+            "}"
+        ],
+        "description": "Fetch data from an API"
+    },
+
+    "Generator Function": {
+        "prefix": "generator",
+        "body": [
+            "function* ${1:generate}() {",
+            "    yield ${2:value};",
+            "    $0",
+            "}"
+        ],
+        "description": "Generator function"
+    },
+
+    "Private Class Fields": {
+        "prefix": "privateclass",
+        "body": [
+            "class ${1:User} {",
+            "    #${2:name};",
+            "",
+            "    constructor(name) {",
+            "        this.#${2:name} = name;",
+            "    }",
+            "",
+            "    getName() {",
+            "        return this.#${2:name};",
+            "    }",
+            "}"
+        ],
+        "description": "Class with private fields"
+    },
+
+    "Proxy": {
+        "prefix": "proxy",
+        "body": [
+            "const ${1:proxy} = new Proxy(${2:target}, {",
+            "    get(target, property) {",
+            "        return Reflect.get(target, property);",
+            "    },",
+            "    set(target, property, value) {",
+            "        return Reflect.set(target, property, value);",
+            "    }",
+            "});"
+        ],
+        "description": "Proxy object operations"
+    },
+
+    "Mutation Observer": {
+        "prefix": "mutationobs",
+        "body": [
+            "const observer = new MutationObserver((mutations) => {",
+            "    for (const mutation of mutations) {",
+            "        $0",
+            "    }",
+            "});",
+            "",
+            "observer.observe(${1:document.body}, {",
+            "    childList: true,",
+            "    subtree: true",
+            "});"
+        ],
+        "description": "Observe DOM changes"
+    }
+}
