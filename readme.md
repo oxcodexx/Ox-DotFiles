@@ -2,7 +2,7 @@
 
 A personal collection of development environment configurations, useful references, keyboard shortcuts, themes, fonts, and wallpapers.
 
-This repository is mainly maintained for my own use — a place to keep my setups, preferences, and useful resources organized in one place.
+This repository is mainly maintained for my own use a place to keep my setups, preferences, and useful resources organized in one place.
 
 ## Contents
 
