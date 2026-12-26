@@ -1,0 +1,223 @@
+
+{
+    "Template Function": {
+        "prefix": "templatefn",
+        "body": [
+            "template <typename T>",
+            "T ${1:functionName}(const T& value) {",
+            "    $0",
+            "    return value;",
+            "}"
+        ],
+        "description": "Generic template function"
+    },
+
+    "Class Template": {
+        "prefix": "classtemplate",
+        "body": [
+            "template <typename T>",
+            "class ${1:Container} {",
+            "private:",
+            "    T value;",
+            "",
+            "public:",
+            "    explicit ${1:Container}(T val) : value(std::move(val)) {}",
+            "",
+            "    const T& get() const {",
+            "        return value;",
+            "    }",
+            "};"
+        ],
+        "description": "Generic class template"
+    },
+
+    "Smart Pointer Unique": {
+        "prefix": "unique",
+        "body": [
+            "auto ${1:ptr} = std::make_unique<${2:int}>(${3:42});"
+        ],
+        "description": "Create unique ownership pointer"
+    },
+
+    "Smart Pointer Shared": {
+        "prefix": "shared",
+        "body": [
+            "auto ${1:ptr} = std::make_shared<${2:int}>(${3:42});"
+        ],
+        "description": "Create shared ownership pointer"
+    },
+
+    "Lambda Expression": {
+        "prefix": "lambda",
+        "body": [
+            "auto ${1:func} = [${2:&}](auto ${3:value}) {",
+            "    $0",
+            "};"
+        ],
+        "description": "Generic lambda expression"
+    },
+
+    "STL Transform": {
+        "prefix": "transform",
+        "body": [
+            "std::transform(",
+            "    ${1:items}.begin(), ${1:items}.end(),",
+            "    ${2:result}.begin(),",
+            "    [](const auto& value) {",
+            "        return ${3:value};",
+            "    }",
+            ");"
+        ],
+        "description": "Transform elements in a range"
+    },
+
+    "STL Accumulate": {
+        "prefix": "accumulate",
+        "body": [
+            "auto ${1:total} = std::accumulate(",
+            "    ${2:items}.begin(), ${2:items}.end(), ${3:0}",
+            ");"
+        ],
+        "description": "Calculate accumulated value"
+    },
+
+    "STL Remove Erase": {
+        "prefix": "removeerase",
+        "body": [
+            "${1:items}.erase(",
+            "    std::remove(${1:items}.begin(), ${1:items}.end(), ${2:value}),",
+            "    ${1:items}.end()",
+            ");"
+        ],
+        "description": "Remove matching elements from a container"
+    },
+
+    "Custom Comparator": {
+        "prefix": "comparator",
+        "body": [
+            "std::sort(${1:items}.begin(), ${1:items}.end(),",
+            "    [](const auto& a, const auto& b) {",
+            "        return ${2:a} < ${3:b};",
+            "    }",
+            ");"
+        ],
+        "description": "Sort using a custom comparator"
+    },
+
+    "Optional Value": {
+        "prefix": "optional",
+        "body": [
+            "std::optional<${1:int}> ${2:value} = ${3:std::nullopt};",
+            "",
+            "if (${2:value}.has_value()) {",
+            "    $0",
+            "}"
+        ],
+        "description": "Represent an optional value"
+    },
+
+    "Variant": {
+        "prefix": "variant",
+        "body": [
+            "std::variant<${1:int}, ${2:std::string}> ${3:value} = ${4:42};",
+            "",
+            "std::visit([](const auto& item) {",
+            "    $0",
+            "}, ${3:value});"
+        ],
+        "description": "Type-safe union using variant"
+    },
+
+    "Structured Binding": {
+        "prefix": "structbind",
+        "body": [
+            "auto [${1:first}, ${2:second}] = ${3:pair};"
+        ],
+        "description": "Unpack aggregate values"
+    },
+
+    "Move Semantics": {
+        "prefix": "move",
+        "body": [
+            "${1:destination} = std::move(${2:source});"
+        ],
+        "description": "Move a resource"
+    },
+
+    "Rule of Five": {
+        "prefix": "rulefive",
+        "body": [
+            "class ${1:Resource} {",
+            "public:",
+            "    ${1:Resource}() = default;",
+            "    ~${1:Resource}() = default;",
+            "",
+            "    ${1:Resource}(const ${1:Resource}& other) = default;",
+            "    ${1:Resource}& operator=(const ${1:Resource}& other) = default;",
+            "",
+            "    ${1:Resource}(${1:Resource}&& other) noexcept = default;",
+            "    ${1:Resource}& operator=(${1:Resource}&& other) noexcept = default;",
+            "};"
+        ],
+        "description": "Rule of Five structure"
+    },
+
+    "Operator Overloading": {
+        "prefix": "operator",
+        "body": [
+            "${1:Type} operator${2:+}(const ${1:Type}& other) const {",
+            "    $0",
+            "}"
+        ],
+        "description": "Overload an operator"
+    },
+
+    "Thread": {
+        "prefix": "thread",
+        "body": [
+            "std::thread ${1:worker}([]() {",
+            "    $0",
+            "});",
+            "",
+            "${1:worker}.join();"
+        ],
+        "description": "Create and join a thread"
+    },
+
+    "Lock Guard": {
+        "prefix": "lockguard",
+        "body": [
+            "std::lock_guard<std::mutex> ${1:lock}(${2:mutex});",
+            "$0"
+        ],
+        "description": "Protect shared data using a mutex"
+    },
+
+    "Static Assert": {
+        "prefix": "staticassert",
+        "body": [
+            "static_assert(${1:condition}, \"${2:message}\");"
+        ],
+        "description": "Compile-time assertion"
+    },
+
+    "Concept": {
+        "prefix": "concept",
+        "body": [
+            "template <typename T>",
+            "concept ${1:ValidType} = requires(T value) {",
+            "    ${2:value.operation()};",
+            "};"
+        ],
+        "description": "C++20 concept"
+    },
+
+    "Coroutine": {
+        "prefix": "coroutine",
+        "body": [
+            "co_await ${1:operation};",
+            "$0"
+        ],
+        "description": "Coroutine await expression"
+    }
+}
