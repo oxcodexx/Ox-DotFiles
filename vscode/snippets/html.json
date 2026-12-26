@@ -1,0 +1,135 @@
+
+{
+    "HTML Document": {
+        "prefix": "html5full",
+        "body": [
+            "<!DOCTYPE html>",
+            "<html lang=\"${1:en}\">",
+            "<head>",
+            "    <meta charset=\"UTF-8\">",
+            "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+            "    <meta name=\"description\" content=\"${2:Page description}\">",
+            "    <title>${3:Page Title}</title>",
+            "    <link rel=\"stylesheet\" href=\"${4:style.css}\">",
+            "</head>",
+            "<body>",
+            "    $0",
+            "</body>",
+            "</html>"
+        ],
+        "description": "Complete HTML5 document"
+    },
+
+    "Accessible Navigation": {
+        "prefix": "navaccess",
+        "body": [
+            "<nav aria-label=\"${1:Main navigation}\">",
+            "    <ul>",
+            "        <li><a href=\"${2:#home}\">${3:Home}</a></li>",
+            "        <li><a href=\"${4:#about}\">${5:About}</a></li>",
+            "    </ul>",
+            "</nav>"
+        ],
+        "description": "Accessible navigation structure"
+    },
+
+    "Semantic Article": {
+        "prefix": "article",
+        "body": [
+            "<article>",
+            "    <header>",
+            "        <h2>${1:Article title}</h2>",
+            "        <p><time datetime=\"${2:2026-12-26}\">${3:December 26, 2026}</time></p>",
+            "    </header>",
+            "    <section>",
+            "        $0",
+            "    </section>",
+            "</article>"
+        ],
+        "description": "Semantic article structure"
+    },
+
+    "Accessible Dialog": {
+        "prefix": "dialog",
+        "body": [
+            "<dialog id=\"${1:myDialog}\" aria-labelledby=\"${2:dialogTitle}\">",
+            "    <h2 id=\"${2:dialogTitle}\">${3:Dialog title}</h2>",
+            "    <p>${4:Dialog content}</p>",
+            "    <form method=\"dialog\">",
+            "        <button type=\"submit\">Close</button>",
+            "    </form>",
+            "</dialog>"
+        ],
+        "description": "Native HTML dialog"
+    },
+
+    "Accessible Form": {
+        "prefix": "formaccess",
+        "body": [
+            "<form action=\"${1:/submit}\" method=\"${2:post}\">",
+            "    <div>",
+            "        <label for=\"${3:username}\">${4:Username}</label>",
+            "        <input type=\"text\" id=\"${3:username}\" name=\"${3:username}\" required>",
+            "    </div>",
+            "    <button type=\"submit\">Submit</button>",
+            "</form>"
+        ],
+        "description": "Accessible form with labels"
+    },
+
+    "Picture Responsive": {
+        "prefix": "picture",
+        "body": [
+            "<picture>",
+            "    <source media=\"(min-width: ${1:800}px)\" srcset=\"${2:large.webp}\" type=\"image/webp\">",
+            "    <img src=\"${3:small.jpg}\" alt=\"${4:Image description}\" loading=\"lazy\">",
+            "</picture>"
+        ],
+        "description": "Responsive image sources"
+    },
+
+    "Video Player": {
+        "prefix": "videohtml",
+        "body": [
+            "<video controls preload=\"metadata\" poster=\"${1:poster.jpg}\">",
+            "    <source src=\"${2:video.mp4}\" type=\"video/mp4\">",
+            "    Your browser does not support video.",
+            "</video>"
+        ],
+        "description": "HTML video element"
+    },
+
+    "Template Element": {
+        "prefix": "template",
+        "body": [
+            "<template id=\"${1:itemTemplate}\">",
+            "    <div class=\"${2:item}\">",
+            "        $0",
+            "    </div>",
+            "</template>"
+        ],
+        "description": "Reusable HTML template"
+    },
+
+    "Details Summary": {
+        "prefix": "details",
+        "body": [
+            "<details>",
+            "    <summary>${1:More information}</summary>",
+            "    <p>${2:Additional content}</p>",
+            "</details>"
+        ],
+        "description": "Native expandable section"
+    },
+
+    "Metadata Open Graph": {
+        "prefix": "opengraph",
+        "body": [
+            "<meta property=\"og:title\" content=\"${1:Page title}\">",
+            "<meta property=\"og:description\" content=\"${2:Page description}\">",
+            "<meta property=\"og:image\" content=\"${3:image.jpg}\">",
+            "<meta property=\"og:type\" content=\"website\">"
+        ],
+        "description": "Open Graph metadata"
+    }
+}
