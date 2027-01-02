@@ -1,4 +1,3 @@
-
 {
     "terminal.integrated.defaultProfile.windows": "Git Bash",
     "workbench.editor.empty.hint": "hidden",
@@ -43,22 +42,48 @@
 
     "background.enabled": true,
 
-    "background.editor": {
-        "useFront": false,
+    "background.fullscreen": {
         "images": [
-            "https://i.pinimg.com/1200x/4f/cc/df/4fccdf1d2cbf8426495e28d9bdb66755.jpg"
+            "file:///C:/Users/DUKE/OneDrive/Documents/Wallpapers/1108167052090165010.jpg"
         ],
-        "style": {
-            "background-size": "cover",
-            "background-position": "center",
-            "opacity": 0.2
-        }
+        "opacity": 0.2,
+        "size": "cover",
+        "position": "center",
+        "styles": [
+            {
+                "filter": "blur(6px)"
+            }
+        ],
+        "interval": 0,
+        "random": false
     },
 
     "background.sidebar": {
-        "opacity": 0.2,
+        "images": [
+            "file:///C:/Users/DUKE/OneDrive/Documents/Wallpapers/1108167052090165010.jpg"
+        ],
+        "opacity": 0.16,
         "size": "cover",
-        "position": "center"
+        "position": "center",
+        "styles": [
+            {
+                "filter": "blur(6px)"
+            }
+        ]
+    },
+
+    "background.panel": {
+        "images": [
+            "file:///C:/Users/DUKE/OneDrive/Documents/Wallpapers/1108167052090165010.jpg"
+        ],
+        "opacity": 0.16,
+        "size": "cover",
+        "position": "center",
+        "styles": [
+            {
+                "filter": "blur(6px)"
+            }
+        ]
     },
 
     "vscord.app.name": "Visual Studio Code",
@@ -86,5 +111,6 @@
     "vscord.status.image.small.viewing.key": "https://raw.githubusercontent.com/LeonardSSH/vscord/main/assets/icons/{lang}.png",
     "vscord.status.image.small.viewing.text": "{LANG}",
 
+    "python.defaultInterpreterPath": "C:\\Users\\DUKE\\AppData\\Local\\Python\\pythoncore-3.12-64\\python.exe",
     "workbench.startupEditor": "none"
 }
